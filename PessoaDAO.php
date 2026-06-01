@@ -1,8 +1,10 @@
 <?php
 
 require_once("Conexao.php");
+require_once("Pessoa.php");
 
 class PessoaDAO {
+
   private $conn;
 
   public function __construct() {
@@ -14,8 +16,13 @@ class PessoaDAO {
     $sql = "INSERT INTO pessoas (nome, cpf, email, idade) VALUES (?, ?, ?, ?)";
     
     $stmt = $this->conn->prepare($sql);
+    $stmt->execute([
+      $p->getNome(),
+      $p->getCpf(),
+      $p->getEmail(),
+      $p->getIdade()
+    ]);
 
-    $stmt->execute([$p->getNome(), $p->getCpf(), $p->getEmail(), $p->getIdade()]);
     $p->setId($this->conn->lastInsertId());
 
     return $p;
@@ -30,15 +37,24 @@ class PessoaDAO {
     $dados = $stmt->fetch(PDO::FETCH_ASSOC);
 
     if (!$dados) return null;
-    $p = new Pessoa($dados['nome'], $dados['cpf'], $dados['email'], $dados['idade']);
+
+    $p = new Pessoa(
+      $dados['nome'],
+      $dados['cpf'],
+      $dados['email'],
+      $dados['idade']
+    );
+
     $p->setId($dados['id']);
 
     return $p;
   }
 
+  // READ ALL — Lista todas as pessoas
   public function readAll() {
     $sql = "SELECT * FROM pessoas ORDER BY nome";
     $stmt = $this->conn->query($sql);
+
     $pessoas = [];
 
     while ($dados = $stmt->fetch(PDO::FETCH_ASSOC)) {
@@ -46,13 +62,38 @@ class PessoaDAO {
         $dados['nome'],
         $dados['cpf'],
         $dados['email'],
-        $dados['idade'],
-        $dados['id']
+        $dados['idade']
       );
+
       $p->setId($dados['id']);
-      $pessoas[] = $p; // adiciona ao array
+      $pessoas[] = $p;
     }
+
     return $pessoas;
   }
-}
 
+  // UPDATE — Atualiza uma Pessoa
+  public function update(Pessoa $p) {
+    $sql = "UPDATE pessoas 
+            SET nome = ?, cpf = ?, email = ?, idade = ? 
+            WHERE id = ?";
+
+    $stmt = $this->conn->prepare($sql);
+
+    return $stmt->execute([
+      $p->getNome(),
+      $p->getCpf(),
+      $p->getEmail(),
+      $p->getIdade(),
+      $p->getId()
+    ]);
+  }
+
+  // DELETE — Remove pessoa pelo ID
+  public function delete($id) {
+    $sql = "DELETE FROM pessoas WHERE id = ?";
+
+    $stmt = $this->conn->prepare($sql);
+    return $stmt->execute([$id]);
+  }
+}
