@@ -2,7 +2,7 @@
     require_once("Pessoa.php");
     require_once("PessoaDAO.php");
 
-    $p = new Pessoa("Ana", "123.456.789-00", "ana@example.com", 28);
+    $p = new Pessoa("Kaio", "987.654.321-00", "Kaka@example.com", 18);
     
     $inserePessoa = new PessoaDAO();
     $inserePessoa->create($p);

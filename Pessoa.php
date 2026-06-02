@@ -24,8 +24,6 @@ class Pessoa {
   public function setId($id) { $this->id = $id; }
 
   public function setCpf($c) {
-//    if (!preg_match('/^\d{3}\.\d{3}\.\d{3}-\d{2}$/', $c))
-//      throw new Exception("CPF inválido");
     $this->cpf = $c;
   }
 

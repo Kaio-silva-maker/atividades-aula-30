@@ -11,7 +11,7 @@ class PessoaDAO {
     $this->conn = Conexao::getConexao();
   }
 
-  // CREATE — Insere uma Pessoa no banco
+
   public function create(Pessoa $p) {
     $sql = "INSERT INTO pessoas (nome, cpf, email, idade) VALUES (?, ?, ?, ?)";
     
@@ -28,7 +28,7 @@ class PessoaDAO {
     return $p;
   }
 
-  // READ — Busca Pessoa por ID
+
   public function read($id) {
     $sql = "SELECT * FROM pessoas WHERE id = ?";
     
@@ -50,7 +50,7 @@ class PessoaDAO {
     return $p;
   }
 
-  // READ ALL — Lista todas as pessoas
+
   public function readAll() {
     $sql = "SELECT * FROM pessoas ORDER BY nome";
     $stmt = $this->conn->query($sql);
@@ -72,7 +72,7 @@ class PessoaDAO {
     return $pessoas;
   }
 
-  // UPDATE — Atualiza uma Pessoa
+  
   public function update(Pessoa $p) {
     $sql = "UPDATE pessoas 
             SET nome = ?, cpf = ?, email = ?, idade = ? 
@@ -89,7 +89,7 @@ class PessoaDAO {
     ]);
   }
 
-  // DELETE — Remove pessoa pelo ID
+  
   public function delete($id) {
     $sql = "DELETE FROM pessoas WHERE id = ?";
 
